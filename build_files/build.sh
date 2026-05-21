@@ -1,24 +1,30 @@
 #!/bin/bash
-
 set -ouex pipefail
 
+### Enable COPRs
+dnf5 -y copr enable solopasha/hyprland
+
 ### Install packages
+dnf5 install -y \
+    hyprland \
+    hyprpaper \
+    hyprlock \
+    hypridle \
+    xdg-desktop-portal-hyprland \
+    xdg-desktop-portal-gtk \
+    waybar \
+    wofi \
+    dunst \
+    fcitx5 \
+    fcitx5-mozc \
+    fcitx5-gtk \
+    fcitx5-qt \
+    fcitx5-configtool \
+    kitty \
+    tmux
 
-# Packages can be installed from any enabled yum repo on the image.
-# RPMfusion repos are available by default in ublue main images
-# List of rpmfusion packages can be found here:
-# https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
+### Disable COPRs so they don't end up enabled on the final image
+dnf5 -y copr disable solopasha/hyprland
 
-# this installs a package from fedora repos
-dnf5 install -y tmux 
-
-# Use a COPR Example:
-#
-# dnf5 -y copr enable ublue-os/staging
-# dnf5 -y install package
-# Disable COPRs so they don't end up enabled on the final image:
-# dnf5 -y copr disable ublue-os/staging
-
-#### Example for enabling a System Unit File
-
+### Enable System Units
 systemctl enable podman.socket
