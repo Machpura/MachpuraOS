@@ -15,7 +15,8 @@ dnf5 install -y \
     wofi \
     dunst \
     kitty \
-    nwg-dock
+    nwg-dock \
+    chafa
 
 ### Disable COPRs
 dnf5 -y copr disable lionheartp/Hyprland
