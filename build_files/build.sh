@@ -15,7 +15,7 @@ dnf5 install -y \
     wofi \
     dunst \
     kitty \
-    nwg-dock \
+    plank \
     chafa
 
 ### Disable COPRs
