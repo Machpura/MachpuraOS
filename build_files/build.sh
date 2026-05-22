@@ -2,8 +2,10 @@
 set -ouex pipefail
 
 ### Enable COPRs
-dnf5 -y copr enable solopasha/hyprland-dependencies
 dnf5 -y copr enable solopasha/hyprland
+
+### Install dependencies first
+dnf5 install -y libdisplay-info aquamarine
 
 ### Install packages
 dnf5 install -y \
@@ -12,20 +14,12 @@ dnf5 install -y \
     hyprlock \
     hypridle \
     xdg-desktop-portal-hyprland \
-    xdg-desktop-portal-gtk \
     waybar \
     wofi \
     dunst \
-    fcitx5 \
-    fcitx5-mozc \
-    fcitx5-gtk \
-    fcitx5-qt \
-    fcitx5-configtool \
-    kitty \
-    tmux
+    kitty
 
-### Disable COPRs so they don't end up enabled on the final image
-dnf5 -y copr disable solopasha/hyprland-dependencies
+### Disable COPRs
 dnf5 -y copr disable solopasha/hyprland
 
 ### Enable System Units
