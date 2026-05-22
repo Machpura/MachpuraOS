@@ -1,6 +1,10 @@
 #!/bin/bash
 set -ouex pipefail
 
+### Enable COPRs
+dnf5 -y copr enable lionheartp/Hyprland
+
+### Install packages
 dnf5 install -y \
     hyprland \
     hyprpaper \
@@ -12,4 +16,8 @@ dnf5 install -y \
     dunst \
     kitty
 
+### Disable COPRs
+dnf5 -y copr disable lionheartp/Hyprland
+
+### Enable System Units
 systemctl enable podman.socket
