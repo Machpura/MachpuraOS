@@ -2,6 +2,7 @@
 set -ouex pipefail
 
 ### Enable COPRs
+dnf5 -y copr enable solopasha/hyprland-dependencies
 dnf5 -y copr enable solopasha/hyprland
 
 ### Install packages
@@ -24,6 +25,7 @@ dnf5 install -y \
     tmux
 
 ### Disable COPRs so they don't end up enabled on the final image
+dnf5 -y copr disable solopasha/hyprland-dependencies
 dnf5 -y copr disable solopasha/hyprland
 
 ### Enable System Units
