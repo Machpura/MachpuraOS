@@ -16,6 +16,7 @@ dnf5 install -y \
     dunst \
     kitty \
     mpvpaper \
+    uwsm \
     chafa
 
 ### Disable COPRs
