@@ -19,8 +19,8 @@ dnf5 install -y \
     chafa \
     quickshell
 
-### Install mpvpaper dependencies and build from source
-dnf5 install -y mpv-devel wayland-devel wayland-protocols-devel gcc meson ninja-build git
+### Install mpv and build mpvpaper from source
+dnf5 install -y mpv wayland-devel wayland-protocols-devel meson ninja-build git
 git clone https://github.com/GhostNaN/mpvpaper /tmp/mpvpaper
 cd /tmp/mpvpaper
 meson setup build --prefix=/usr
