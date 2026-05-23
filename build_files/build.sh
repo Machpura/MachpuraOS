@@ -17,7 +17,8 @@ dnf5 install -y \
     kitty \
     mpvpaper \
     uwsm \
-    chafa
+    chafa \
+    quickshell
 
 ### Install mpvpaper dependencies and build from source
 dnf5 install -y mpv-devel wayland-devel wayland-protocols-devel gcc meson ninja-build git
