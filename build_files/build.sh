@@ -15,7 +15,6 @@ dnf5 install -y \
     wofi \
     dunst \
     kitty \
-    mpvpaper \
     uwsm \
     chafa \
     quickshell
