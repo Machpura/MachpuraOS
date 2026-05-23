@@ -19,6 +19,16 @@ dnf5 install -y \
     uwsm \
     chafa
 
+### Install mpvpaper dependencies and build from source
+dnf5 install -y mpv-devel wayland-devel wayland-protocols-devel gcc meson ninja-build git
+git clone https://github.com/GhostNaN/mpvpaper /tmp/mpvpaper
+cd /tmp/mpvpaper
+meson setup build --prefix=/usr
+ninja -C build
+ninja -C build install
+cd /
+rm -rf /tmp/mpvpaper
+
 ### Disable COPRs
 dnf5 -y copr disable lionheartp/Hyprland
 
