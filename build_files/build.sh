@@ -19,6 +19,16 @@ dnf5 install -y \
     chafa \
     quickshell
 
+cat > /usr/share/wayland-sessions/hyprland-uwsm.desktop << 'EOF'
+[Desktop Entry]
+Name=Hyprland (uwsm)
+Comment=Hyprland via UWSM
+Exec=uwsm start hyprland
+Type=Application
+DesktopNames=Hyprland
+Keywords=tiling;wayland;compositor;
+EOF
+
 ### Disable COPRs
 dnf5 -y copr disable lionheartp/Hyprland
 
