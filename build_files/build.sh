@@ -40,4 +40,5 @@ dnf5 install -y \
 
 ### Enable System Units
 systemctl enable podman.socket
-systemctl enable libvirtd
+systemctl enable virtqemud.socket
+systemctl enable virtqemud.service
