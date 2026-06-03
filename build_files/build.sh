@@ -32,5 +32,12 @@ EOF
 ### Disable COPRs
 dnf5 -y copr disable lionheartp/Hyprland
 
+### Virtualization
+dnf5 install -y \
+    libvirt-daemon-driver-qemu \
+    libvirt-daemon-config-network \
+    qemu-kvm-core
+
 ### Enable System Units
 systemctl enable podman.socket
+systemctl enable libvirtd
