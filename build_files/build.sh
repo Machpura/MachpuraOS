@@ -38,7 +38,11 @@ dnf5 install -y \
     libvirt-daemon-config-network \
     qemu-kvm-core
 
+### Tailscale
+dnf5 install -y tailscale
+
 ### Enable System Units
 systemctl enable podman.socket
 systemctl enable virtqemud.socket
 systemctl enable virtqemud.service
+systemctl enable tailscaled
